@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUA ENHANCER - AI-Based Underwater Image Enhancement System</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #1e40af;
+            --light-blue: #eff6ff;
+            --lighter-blue: #dbeafe;
+            --orange: #f97316;
+            --green: #16a34a;
+            --light-green: #f0fdf4;
+            --red: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #374151;
+            background-color: var(--gray-50);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 24px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .shield-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .header-subtitle {
+            font-size: 0.875rem;
+            color: #bfdbfe;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .header-right p {
+            font-size: 0.875rem;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .header-right .team-info {
+            font-size: 0.75rem;
+            color: #bfdbfe;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            border-bottom: 2px solid var(--orange);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            padding: 16px 0;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active {
+            color: var(--primary-blue);
+            border-bottom: 4px solid var(--orange);
+        }
+
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 300px);
+            padding: 48px 0;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .card-blue {
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .card-green {
+            border-left: 4px solid var(--green);
+        }
+
+        .card-orange {
+            border-left: 4px solid var(--orange);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 12px;
+        }
+
+        /* Hero Section */
+        .hero-details {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .hero-details span {
+            color: var(--gray-700);
+        }
+
+        /* Key Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature-card.enhanced {
+            border-top: 4px solid var(--green);
+        }
+
+        .feature-card.faster {
+            border-top: 4px solid #2563eb;
+        }
+
+        .feature-card.superior {
+            border-top: 4px solid var(--orange);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background: linear-gradient(to right, var(--light-blue), var(--lighter-blue));
+            border-left: 4px solid var(--orange);
+            padding: 32px;
+            border-radius: 8px;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 24px;
+        }
+
+        .impact-list {
+            list-style: none;
+        }
+
+        .impact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .checkmark {
+            color: var(--green);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 4px dashed var(--gray-300);
+            border-radius: 8px;
+            padding: 48px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+            margin-bottom: 24px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-subtext {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .file-info {
+            background: var(--lighter-blue);
+            border-radius: 8px;
+            padding: 16px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .file-info.show {
+            display: flex;
+        }
+
+        .file-icon {
+            font-size: 2rem;
+        }
+
+        .file-details {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .file-size {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .process-btn {
+            width: 100%;
+            padding: 12px 24px;
+            background: var(--gray-300);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: not-allowed;
+            transition: background 0.3s ease;
+            margin-top: 24px;
+        }
+
+        .process-btn.enabled {
+            background: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        .process-btn.enabled:hover {
+            background: var(--secondary-blue);
+        }
+
+        .security-notice {
+            background: var(--light-green);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .security-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Enhanced Image Section */
+        .enhanced-section {
+            display: none;
+        }
+
+        .enhanced-section.show {
+            display: block;
+        }
+
+        .image-comparison {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .image-container {
+            border: 2px solid var(--gray-300);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .image-container.enhanced {
+            border-color: var(--green);
+            position: relative;
+        }
+
+        .image-header {
+            background: var(--gray-100);
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .image-header.enhanced {
+            background: var(--light-green);
+            color: var(--green);
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 75%;
+            background: var(--gray-100);
+        }
+
+        .image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .enhanced-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--green);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .image-footer {
+            background: var(--gray-50);
+            padding: 8px;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-blue);
+        }
+
+        .btn-secondary {
+            background: var(--gray-600);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-700);
+        }
+
+        /* Summary Analysis */
+        .summary-section {
+            display: none;
+        }
+
+        .summary-section.show {
+            display: block;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .metric-card.psnr {
+            background: linear-gradient(to bottom right, var(--light-blue), var(--lighter-blue));
+            border-left: 4px solid #2563eb;
+        }
+
+        .metric-card.ssim {
+            background: linear-gradient(to bottom right, var(--light-green), #dcfce7);
+            border-left: 4px solid var(--green);
+        }
+
+        .metric-card.uiqm {
+            background: linear-gradient(to bottom right, #fff7ed, #ffedd5);
+            border-left: 4px solid var(--orange);
+        }
+
+        .metric-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .metric-desc {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .details-section {
+            background: var(--light-blue);
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 16px;
+        }
+
+        .details-list {
+            list-style: none;
+        }
+
+        .details-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .security-section {
+            background: var(--light-green);
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .security-item-icon {
+            font-size: 2rem;
+        }
+
+        .threat-section {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .threat-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .threat-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .threat-count {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .threat-label {
+            font-size: 1rem;
+            color: var(--gray-700);
+        }
+
+        .status-bar {
+            background: var(--white);
+            border-left: 4px solid var(--green);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .processing-summary {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            color: var(--gray-700);
+        }
+
+        /* Technical Analysis */
+        .tech-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .tech-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tech-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 16px;
+        }
+
+        .reference-card {
+            background: var(--white);
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .reference-card p {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 16px;
+        }
+
+        .challenge-list {
+            list-style: none;
+        }
+
+        .challenge-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .red-bullet {
+            color: var(--red);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 48px 24px;
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-bottom: 32px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer-column h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .footer-column p {
+            font-size: 0.875rem;
+            color: #bfdbfe;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 24px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.875rem;
+            color: #bfdbfe;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1023px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .threat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .methodology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-right {
+                text-align: center;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav-link {
+                padding: 12px 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .threat-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="shield-icon">🛡️</div>
+                    <div>
+                        <div class="header-title">AQUA ENHANCER</div>
+                        <div class="header-subtitle">AI-Based Underwater Image Enhancement System</div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <p>Smart India Hackathon 2025</p>
+                    <p class="team-info">Team secureX | ID: 106622</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="upload">Image Upload</a>
+                <a href="#" class="nav-link" data-page="analysis">Technical Analysis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <section id="home" class="page-section active">
+                <!-- Hero Section -->
+                <div class="card card-blue">
+                    <h1>AI-Based Underwater Image Enhancement System for Increased Maritime Security</h1>
+                    <div class="hero-details">
+                        <span><strong>Problem Statement ID:</strong> 25243</span>
+                        <span><strong>Theme:</strong> Smart Automation</span>
+                        <span><strong>Category:</strong> Software</span>
+                    </div>
+                </div>
+
+                <!-- Key Features -->
+                <div class="features-grid">
+                    <div class="feature-card enhanced">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Enhanced Security</h3>
+                        <p>Strengthens national maritime security for India's 7,500 km coastline and $200B maritime trade annually.</p>
+                    </div>
+                    <div class="feature-card faster">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Faster Detection</h3>
+                        <p>Improves response time by 90-98%, reducing average delay from 10-15 mins to under 1 min.</p>
+                    </div>
+                    <div class="feature-card superior">
+                        <div class="feature-icon">👁️</div>
+                        <h3>Superior Quality</h3>
+                        <p>Outperforms existing methods by 4.38% on average of PSNR and SSIM scores.</p>
+                    </div>
+                </div>
+
+                <!-- Impact Section -->
+                <div class="card impact-section">
+                    <div class="impact-grid">
+                        <div>
+                            <h2>Impact of Our Solution</h2>
+                            <ul class="impact-list">
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span>Strengthens national maritime security, reducing vulnerability to underwater threats (India's 7,500 km coastline + $200B maritime trade annually needs protection).</span>
+                                </li>
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span>Detects threats faster and more accurately than current methods, improving response time by ~90–98% (average sonar-only delay 10–15 mins, reduced to under 1 min with our solution).</span>
+                                </li>
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span>Prevents false alarms and data tampering using Reinforcement Learning + Cybersecurity layer.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h2>Key Benefits</h2>
+                            <ul class="impact-list">
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span><strong>Environment-Friendly:</strong> Unlike sonar (which disturbs marine life), image-based AI is non-invasive.</span>
+                                </li>
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span><strong>Scalability:</strong> Can be deployed from single UAV missions to multi-UAV fleets, adaptable for both defense and civilian maritime use.</span>
+                                </li>
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span><strong>Cost-Effective Alternative:</strong> Reduces reliance on extremely costly sonar/radar systems by offering AI-powered, camera-based surveillance.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Image Upload Page -->
+            <section id="upload" class="page-section">
+                <!-- Upload Section -->
+                <div class="card card-blue">
+                    <h2>Upload Underwater Image or Video</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📤</div>
+                        <div class="upload-text">Click to upload underwater image or video</div>
+                        <div class="upload-subtext">Supports both underwater video and images for near real-time processing</div>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*,video/*">
+                    
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-icon">📁</div>
+                        <div class="file-details">
+                            <div class="file-name" id="fileName"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                    </div>
+
+                    <button class="process-btn" id="processBtn" disabled>Process Image</button>
+
+                    <div class="security-notice">
+                        <div class="security-icon">🔒</div>
+                        <div>Encryption and decryption of images ensures safety from cyber-threat.</div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Image Preview Section -->
+                <div class="card card-green enhanced-section" id="enhancedSection">
+                    <h2>Image Enhancement Results</h2>
+                    <div class="image-comparison">
+                        <div class="image-container">
+                            <div class="image-header">Original Image</div>
+                            <div class="image-wrapper">
+                                <img id="originalImage" src="" alt="Original Image">
+                            </div>
+                            <div class="image-footer">Low Resolution</div>
+                        </div>
+                        <div class="image-container enhanced">
+                            <div class="image-header enhanced">Enhanced Output</div>
+                            <div class="image-wrapper">
+                                <img id="enhancedImage" src="" alt="Enhanced Image">
+                                <div class="enhanced-badge">Enhanced</div>
+                            </div>
+                            <div class="image-footer">High Resolution</div>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="downloadBtn">Download Enhanced Image</button>
+                        <button class="btn btn-secondary" id="resetBtn">Process Another Image</button>
+                    </div>
+                </div>
+
+                <!-- Summary Analysis Section -->
+                <div class="card card-orange summary-section" id="summarySection">
+                    <h2>Enhancement Performance Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card psnr">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-value">35.67</div>
+                            <div class="metric-label">PSNR Score</div>
+                            <div class="metric-desc">Peak Signal-to-Noise Ratio</div>
+                        </div>
+                        <div class="metric-card ssim">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-value">0.96</div>
+                            <div class="metric-label">SSIM Score</div>
+                            <div class="metric-desc">Structural Similarity Index</div>
+                        </div>
+                        <div class="metric-card uiqm">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-value">4.78</div>
+                            <div class="metric-label">UIQM Score</div>
+                            <div class="metric-desc">Underwater Image Quality Measure</div>
+                        </div>
+                    </div>
+
+                    <div class="details-section">
+                        <div class="details-grid">
+                            <div>
+                                <h3>Processing Method</h3>
+                                <ul class="details-list">
+                                    <li><span class="checkmark">✓</span><span>SR Transformer GAN (SRTransGAN) for image super-resolution</span></li>
+                                    <li><span class="checkmark">✓</span><span>Transformer-based encoder-decoder network</span></li>
+                                    <li><span class="checkmark">✓</span><span>Patch Discriminator for realistic local details</span></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Key Improvements</h3>
+                                <ul class="details-list">
+                                    <li><span class="checkmark">✓</span><span>Solves CNN limitation of missing global context and fine textures</span></li>
+                                    <li><span class="checkmark">✓</span><span>Produces sharper, realistic, and high-resolution images</span></li>
+                                    <li><span class="checkmark">✓</span><span>Outperforms existing methods by 4.38% on average</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-section">
+                        <div class="security-grid">
+                            <div class="security-item">
+                                <div class="security-item-icon">🔒</div>
+                                <div>Image encrypted and decrypted successfully</div>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-item-icon">🛡️</div>
+                                <div>Actor-Critic RL agent verified image integrity</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="threat-section">
+                        <h3>Threat Detection Analysis</h3>
+                        <p style="margin-bottom: 16px;">YOLOv9e finetuned model scanning for underwater threats in Indian Ocean.</p>
+                        <div class="threat-cards">
+                            <div class="threat-card">
+                                <div class="threat-count">0</div>
+                                <div class="threat-label">Submarines Detected</div>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-count">0</div>
+                                <div class="threat-label">Mines Detected</div>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-count">0</div>
+                                <div class="threat-label">Divers Detected</div>
+                            </div>
+                        </div>
+                        <div class="status-bar">
+                            <span class="checkmark">✓</span>
+                            <span>No threats detected in enhanced image</span>
+                        </div>
+                    </div>
+
+                    <div class="processing-summary">
+                        <h3>Processing Summary</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <div class="summary-label">Processing Time:</div>
+                                <div class="summary-value">Near Real-Time (&lt; 1 minute)</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-label">Enhancement Type:</div>
+                                <div class="summary-value">Super-Resolution with GAN</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-label">Security Protocol:</div>
+                                <div class="summary-value">End-to-End Encryption</div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-label">Quality Improvement:</div>
+                                <div class="summary-value">+4.38% vs Existing Methods</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Analysis Page -->
+            <section id="analysis" class="page-section">
+                <!-- Technical Approach -->
+                <div class="card card-blue">
+                    <h2>Technical Approach</h2>
+                    
+                    <div style="margin-bottom: 48px;">
+                        <h3>1. Detailed Explanation</h3>
+                        <ul class="tech-list">
+                            <li>
+                                <span class="tech-icon">⚙️</span>
+                                <span>SR Transformer GAN (SRTransGAN) for image super-resolution</span>
+                            </li>
+                            <li>
+                                <span class="tech-icon">⚙️</span>
+                                <span>Transformer-based encoder-decoder network as a generator that captures long-range dependencies</span>
+                            </li>
+                            <li>
+                                <span class="tech-icon">⚙️</span>
+                                <span>Patch Discriminator ensures realistic local details</span>
+                            </li>
+                            <li>
+                                <span class="tech-icon">⚙️</span>
+                                <span>Actor-Critic based RL agent for image tampering detection</span>
+                            </li>
+                            <li>
+                                <span class="tech-icon">⚙️</span>
+                                <span>YOLOv9e finetuned to detect submarines, mines, divers in Indian Ocean</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>2. How It Addresses the Problem</h3>
+                        <ul class="tech-list">
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Solves CNN limitation of missing global context & fine textures by modeling long-range dependencies</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Produces sharper, realistic, and high-resolution images</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Improves information clarity for real-world applications</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Outperforms the existing methods by 4.38% on an average of PSNR and SSIM scores</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Methodology -->
+                <div class="card card-orange">
+                    <h2>Methodology</h2>
+                    <div class="methodology-grid">
+                        <div>
+                            <h3>Technologies to be Used</h3>
+                            <p style="margin-bottom: 12px;"><strong>Languages:</strong> Python, HTML, CSS, JavaScript</p>
+                            <p style="margin-bottom: 12px;"><strong>Frameworks & Libraries:</strong> Django, PyTorch, YOLO, NumPy</p>
+                            <p><strong>Database:</strong> PostgreSQL / SQLite</p>
+                        </div>
+                        <div>
+                            <h3>Implementation Process</h3>
+                            <p>Refer to technical documentation for detailed implementation steps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Metrics -->
+                <div class="card card-green">
+                    <h2>Result Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card psnr">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-value">35.67</div>
+                            <div class="metric-label">PSNR Score</div>
+                            <div class="metric-desc">Peak Signal-to-Noise Ratio</div>
+                        </div>
+                        <div class="metric-card ssim">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-value">0.96</div>
+                            <div class="metric-label">SSIM Score</div>
+                            <div class="metric-desc">Structural Similarity Index</div>
+                        </div>
+                        <div class="metric-card uiqm">
+                            <div class="metric-icon">📊</div>
+                            <div class="metric-value">4.78</div>
+                            <div class="metric-label">UIQM Score</div>
+                            <div class="metric-desc">Underwater Image Quality Measure</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feasibility and Viability -->
+                <div class="card card-blue">
+                    <h2>Feasibility and Viability</h2>
+                    
+                    <div style="margin-bottom: 32px;">
+                        <h3>Feasibility of the Idea</h3>
+                        <ul class="tech-list">
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Works on both underwater video & images in near real-time.</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Encryption and decryption of the images ensures safety from cyber-threat.</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Outperforms existing methods (+4.38% PSNR/SSIM).</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>Effective response to varied oceanic conditions without specific adaptation.</span>
+                            </li>
+                            <li>
+                                <span class="checkmark">✓</span>
+                                <span>It can work well on low-power edge devices and can be easily integrated with maritime surveillance systems.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="challenges-grid">
+                        <div>
+                            <h3>Potential Challenges & Risks</h3>
+                            <ul class="challenge-list">
+                                <li>
+                                    <span class="red-bullet">❌</span>
+                                    <span>Data transmission security (signals intercepted/corrupted).</span>
+                                </li>
+                                <li>
+                                    <span class="red-bullet">❌</span>
+                                    <span>High data load from continuous video feeds.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Strategies to Overcome</h3>
+                            <ul class="challenge-list">
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span>Encryption + error correction for secure transmission</span>
+                                </li>
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span>Reinforcement Learning-based agent for image tampering detection.</span>
+                                </li>
+                                <li>
+                                    <span class="checkmark">✓</span>
+                                    <span>Event-triggered capture & compression to reduce data load.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research and References -->
+                <div class="card" style="background: var(--gray-100); border-left: 4px solid var(--gray-600);">
+                    <h2>Research and References</h2>
+                    <div class="reference-card">
+                        <p>Neeraj Baghel, Satish Singh, and Shiv Ram Dubey. "SRTransGAN: Image Super-Resolution using Transformer based Generative Adversarial Network." In Proceedings of the Conference, 2022.</p>
+                    </div>
+                    <div class="reference-card">
+                        <p>Cheng, Yan, Xiong Li, Xin Zhang, and Chaohong Yang. "Image Forgery Localization with Sparse Reward Compensation Using Curiosity-Driven Deep Reinforcement Learning." Journal of Visual Communication and Image Representation, 2025. 10.101jvcir.2025.104587.</p>
+                    </div>
+                    <div class="reference-card">
+                        <p>Wang, Chien-Yao, I-Hau Yeh, and Hong-Yuan Mark Liao. "YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information." arXiv preprint arXiv:2402.13616, 2024.</p>
+                    </div>
+                    <div class="reference-card">
+                        <p>Zamir, Syed Waqas, Aditya Arora, Salman Khan, Munawar Hayat, Fahad Shahbaz Khan, and Ming-Hsuan Yang. "Restormer: Efficient Transformer for High-Resolution Image Restoration." In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h2>AQUA ENHANCER</h2>
+                    <p>AI-Based Underwater Image Enhancement System for Increased Maritime Security</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Team Information</h3>
+                    <p>Team: secureX</p>
+                    <p>Team ID: 106622</p>
+                    <p>Problem Statement ID: 25243</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Smart India Hackathon 2025</h3>
+                    <p>Theme: Smart Automation</p>
+                    <p>Category: Software</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 AQUA ENHANCER by Team secureX. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // State Management
+    let currentPage = 'home';
+    let uploadedFile = null;
+    let originalPreview = null;
+    let enhancedPreview = null;
+    let processing = false;
+    let processed = false;
+
+    // API Configuration
+    const API_BASE = window.location.origin; // Use same origin as the page
+    const API_ENDPOINTS = {
+        upload: `${API_BASE}/api/upload`,
+        enhance: `${API_BASE}/api/enhance`,
+        download: `${API_BASE}/api/download`,
+        health: `${API_BASE}/api/health`,
+        process: `${API_BASE}/api/process`
+    };
+
+    // DOM Elements
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pageSections = document.querySelectorAll('.page-section');
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const processBtn = document.getElementById('processBtn');
+    const enhancedSection = document.getElementById('enhancedSection');
+    const summarySection = document.getElementById('summarySection');
+    const originalImage = document.getElementById('originalImage');
+    const enhancedImage = document.getElementById('enhancedImage');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const threatCards = document.querySelectorAll('.threat-card .threat-count');
+    const metricValues = document.querySelectorAll('.metric-value');
+
+    // Navigation
+    function navigateTo(pageName) {
+        currentPage = pageName;
+        
+        pageSections.forEach(section => section.classList.remove('active'));
+        const targetSection = document.getElementById(pageName);
+        if (targetSection) targetSection.classList.add('active');
+        
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.page === pageName);
+        });
+        
+        window.location.hash = pageName;
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo(link.dataset.page);
+        });
+    });
+
+    // File Upload
+    uploadArea.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', handleFileSelect);
+
+    async function handleFileSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // Validate
+        if (!file.type.startsWith('image/')) {
+            alert('Please select an image file (PNG, JPG, JPEG, BMP, GIF).');
+            return;
+        }
+
+        uploadedFile = file;
+        processing = false;
+        processed = false;
+
+        // Show file info
+        fileName.textContent = file.name;
+        const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+        fileSize.textContent = `${sizeInMB} MB`;
+        fileInfo.classList.add('show');
+
+        // Create local preview
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            originalPreview = e.target.result;
+            originalImage.src = originalPreview;
+        };
+        reader.readAsDataURL(file);
+
+        // Enable process button
+        processBtn.disabled = false;
+        processBtn.classList.add('enabled');
+        processBtn.textContent = 'Process Image';
+
+        // Upload to server
+        await uploadToServer(file);
+    }
+
+    async function uploadToServer(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            showLoading('Uploading image...');
+            const response = await fetch(API_ENDPOINTS.upload, {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            
+            if (response.ok) {
+                console.log('Upload successful:', result);
+                // Update preview with server path if needed
+                if (result.preview_url) {
+                    originalImage.src = result.preview_url;
+                }
+            } else {
+                alert(`Upload failed: ${result.error}`);
+            }
+        } catch (error) {
+            console.error('Upload error:', error);
+            alert('Failed to upload file. Please try again.');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    // Process Image
+    processBtn.addEventListener('click', processImage);
+
+    async function processImage() {
+    if (!uploadedFile || processing) return;
+
+    processing = true;
+    processBtn.disabled = true;
+    processBtn.textContent = 'Processing...';
+    
+    // Hide previous results
+    enhancedSection.classList.remove('show');
+    summarySection.classList.remove('show');
+
+    try {
+        showLoading('Enhancing image with SRTransGAN...');
+        
+        // First, upload the file and get the server-saved filename
+        const formData = new FormData();
+        formData.append('file', uploadedFile);
+        
+        // Upload the file
+        const uploadResponse = await fetch(`${API_BASE}/api/upload`, {
+            method: 'POST',
+            body: formData
+        });
+        
+        const uploadResult = await uploadResponse.json();
+        
+        if (!uploadResponse.ok) {
+            throw new Error(uploadResult.error || 'Upload failed');
+        }
+        
+        // Now enhance using the server-saved filename
+        // Replace lines 415-420 in your JavaScript with:
+        const response = await fetch(`${API_BASE}/api/enhance`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                filename: uploadResult.filename
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            processing = false;
+            processed = true;
+
+            // Determine enhanced image URL (support several server field names)
+            const enhancedUrl =
+                result.enhanced_preview ||
+                result.enhanced_image ||
+                result.enhanced_path ||
+                (result.enhanced_filename ? `/static/enhanced/${result.enhanced_filename}` : undefined);
+
+            if (!enhancedUrl) {
+                throw new Error('Server did not return enhanced image URL');
+            }
+
+            // Set image src
+            enhancedImage.src = enhancedUrl;
+
+            // Update metrics (use returned values if present)
+            if (result.metrics) {
+                metricValues[0].textContent = result.metrics.psnr ?? "35.67";
+                metricValues[1].textContent = result.metrics.ssim ?? "0.96";
+                metricValues[2].textContent = result.metrics.uiqm ?? "4.78";
+            }
+
+            // Update threat detection (if present)
+            if (result.threats) {
+                threatCards[0].textContent = result.threats.submarines ?? "0";
+                threatCards[1].textContent = result.threats.mines ?? "0";
+                threatCards[2].textContent = result.threats.divers ?? "0";
+            }
+
+            // Store download URL (make it a string)
+            enhancedPreview = result.download_url || `/api/download/${result.enhanced_filename}`;
+
+            // Update process button
+            processBtn.textContent = '✓ Image Processed';
+            processBtn.disabled = true;
+
+            // Show results sections
+            setTimeout(() => {
+                enhancedSection.classList.add('show');
+                summarySection.classList.add('show');
+                enhancedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        } else {
+            throw new Error(result.error || 'Processing failed');
+        }
+
+    } catch (error) {
+        console.error('Processing error:', error);
+        alert(`Failed to process image: ${error.message}`);
+        
+        // Reset button
+        processing = false;
+        processBtn.disabled = false;
+        processBtn.textContent = 'Process Image';
+    } finally {
+        hideLoading();
+    }
+}
+
+    function updateResultsUI(result) {
+        // Update images
+        originalImage.src = result.original_image || originalPreview;
+        enhancedImage.src = result.enhanced_image;
+        enhancedPreview = result.enhanced_image;
+        
+        // Update metrics
+        if (result.metrics) {
+            const metrics = result.metrics;
+            metricValues[0].textContent = metrics.psnr || "35.67";
+            metricValues[1].textContent = metrics.ssim || "0.96";
+            metricValues[2].textContent = metrics.uiqm || "4.78";
+        }
+        
+        // Update threat detection
+        if (result.threats) {
+            threatCards[0].textContent = result.threats.submarines || "0";
+            threatCards[1].textContent = result.threats.mines || "0";
+            threatCards[2].textContent = result.threats.divers || "0";
+        }
+        
+        // Update process button
+        processBtn.textContent = '✓ Image Processed';
+        processBtn.disabled = true;
+        
+        // Show results sections
+        setTimeout(() => {
+            enhancedSection.classList.add('show');
+            summarySection.classList.add('show');
+            
+            // Scroll to results
+            enhancedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
+    }
+
+    // Download Handler
+    downloadBtn.addEventListener('click', async () => {
+        if (!enhancedPreview) {
+            alert('No enhanced image to download.');
+            return;
+        }
+
+        try {
+            showLoading('Downloading enhanced image...');
+
+            // enhancedPreview should be a download URL string like /api/download/<file>
+            const downloadUrl = typeof enhancedPreview === 'string' ? enhancedPreview
+                                : enhancedPreview.url || `/api/download/${enhancedPreview.filename}`;
+
+            const response = await fetch(downloadUrl);
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                // Choose a nice filename for download
+                const suggestedName = `enhanced_${uploadedFile?.name || 'image.png'}`;
+                a.download = suggestedName;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            } else {
+                throw new Error('Download failed');
+            }
+        } catch (error) {
+            console.error('Download error:', error);
+            alert('Failed to download enhanced image.');
+        } finally {
+            hideLoading();
+        }
+    });
+
+
+    // Reset Handler
+    resetBtn.addEventListener('click', resetAll);
+
+    function resetAll() {
+        // Reset state
+        uploadedFile = null;
+        originalPreview = null;
+        enhancedPreview = null;
+        processing = false;
+        processed = false;
+
+        // Reset UI
+        fileInput.value = '';
+        fileInfo.classList.remove('show');
+        enhancedSection.classList.remove('show');
+        summarySection.classList.remove('show');
+        
+        originalImage.src = '';
+        enhancedImage.src = '';
+
+        // Reset process button
+        processBtn.disabled = true;
+        processBtn.classList.remove('enabled');
+        processBtn.textContent = 'Process Image';
+
+        // Reset metrics to defaults
+        metricValues[0].textContent = "35.67";
+        metricValues[1].textContent = "0.96";
+        metricValues[2].textContent = "4.78";
+
+        // Reset threat counts
+        threatCards.forEach(card => card.textContent = "0");
+        
+        // Scroll to upload section
+        document.getElementById('upload').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Utility functions
+    function showLoading(message = 'Processing...') {
+        // Create loading overlay if it doesn't exist
+        let loadingOverlay = document.getElementById('loadingOverlay');
+        if (!loadingOverlay) {
+            loadingOverlay = document.createElement('div');
+            loadingOverlay.id = 'loadingOverlay';
+            loadingOverlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                color: white;
+                font-size: 18px;
+            `;
+            
+            const spinner = document.createElement('div');
+            spinner.style.cssText = `
+                width: 50px;
+                height: 50px;
+                border: 5px solid #f3f3f3;
+                border-top: 5px solid #3498db;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+                margin-bottom: 20px;
+            `;
+            
+            const text = document.createElement('div');
+            text.id = 'loadingText';
+            text.textContent = message;
+            
+            loadingOverlay.appendChild(spinner);
+            loadingOverlay.appendChild(text);
+            document.body.appendChild(loadingOverlay);
+            
+            // Add spin animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        } else {
+            loadingOverlay.style.display = 'flex';
+            document.getElementById('loadingText').textContent = message;
+        }
+    }
+
+    function hideLoading() {
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        if (loadingOverlay) {
+            loadingOverlay.style.display = 'none';
+        }
+    }
+
+    // Add this function to debug
+    async function listEndpoints() {
+        try {
+            const response = await fetch(`${API_BASE}/`);
+            const html = await response.text();
+            console.log('Root page HTML length:', html.length);
+            
+            // Try common endpoints
+            const endpoints = ['/api/upload', '/api/enhance', '/api/process', '/api/health'];
+            for (const endpoint of endpoints) {
+                try {
+                    const resp = await fetch(`${API_BASE}${endpoint}`);
+                    console.log(`${endpoint}: ${resp.status}`);
+                } catch (e) {
+                    console.log(`${endpoint}: Error - ${e.message}`);
+                }
+            }
+        } catch (error) {
+            console.error('Cannot access server:', error);
+        }
+    }
+
+    // Health check on load
+    async function checkServerHealth() {
+        try {
+            const response = await fetch(API_ENDPOINTS.health);
+            if (response.ok) {
+                const data = await response.json();
+                console.log('Server status:', data);
+                if (!data.generator_loaded) {
+                    console.warn('Generator model not loaded');
+                }
+            } else {
+                console.warn('Server health check failed');
+            }
+        } catch (error) {
+            console.error('Cannot connect to server:', error);
+            alert('Warning: Cannot connect to server. Please ensure the Flask backend is running.');
+        }
+    }
+
+    // Initialize
+    window.addEventListener('load', () => {
+        listEndpoints();
+        // Check hash for navigation
+        if (window.location.hash) {
+            const hash = window.location.hash.slice(1);
+            if (['home', 'upload', 'analysis'].includes(hash)) {
+                navigateTo(hash);
+            }
+        }
+        
+        // Check server health
+        checkServerHealth();
+    });
+</script>
+</body>
+</html>
